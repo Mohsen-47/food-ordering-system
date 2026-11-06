@@ -17,13 +17,17 @@ import service.dto.TrackOrderResponse;
 @AllArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE , makeFinal = true)
 public class OrderApplicationServiceImpl implements OrderApplicationService{
+
+    OrderCreateCommandHandler orderCreateCommandHandler;
+    TrackOrderCommandHandler trackOrderCommandHandler;
+
     @Override
     public CreateOrderResponse createOrder(CreateOrderCommand request) {
-        return null;
+        return orderCreateCommandHandler.createOrderCommand(request);
     }
 
     @Override
     public TrackOrderResponse trackOrder(TrackOrderQuery request) {
-        return null;
+        return trackOrderCommandHandler.trackOrder(request);
     }
 }
