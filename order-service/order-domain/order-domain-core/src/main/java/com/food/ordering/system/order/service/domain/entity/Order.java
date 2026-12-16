@@ -76,7 +76,7 @@ public class Order extends AggregateRoot<OrderId> {
     }
 
     private void validateInitialOrder() {
-        if (getId() == null || status == null) {
+        if (getId() != null || status != null) {
             throw new OrderDomainException("order is not in correct status to initials");
         }
     }
